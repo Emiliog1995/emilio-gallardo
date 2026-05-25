@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emilio Gallardo — Consultor en IA, Automatización y Desarrollo Web</title>
+  <meta name="description" content="Consultor independiente especializado en IA aplicada, automatización con n8n, desarrollo web premium y auditorías digitales. Quito, Ecuador." />
+  <style>
+    /* ── Reset & base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple:      #6B3FA0;
+      --purple-light:#8B5CC8;
+      --purple-dark: #4A2870;
+      --purple-glow: rgba(107,63,160,0.25);
+      --bg-dark:     #0E0B14;
+      --bg-card:     #1A1426;
+      --bg-card2:    #15101F;
+      --white:       #FFFFFF;
+      --gray-light:  #E2DFF0;
+      --gray-mid:    #9A94B8;
+      --gray-dark:   #2A2238;
+      --border:      rgba(107,63,160,0.2);
+      --radius:      16px;
+      --transition:  0.35s cubic-bezier(.4,0,.2,1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg-dark);
+      color: var(--white);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ── Scrollbar ── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: var(--purple); border-radius: 3px; }
+
+    /* ── Utility ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .section-tag {
+      display: inline-block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      background: rgba(107,63,160,.12);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+    h2.section-title {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .section-subtitle {
+      font-size: 1.1rem;
+      color: var(--gray-mid);
+      max-width: 560px;
+    }
+
+    /* ── Animate on scroll ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ══════════════════════════════
+       NAVBAR
+    ══════════════════════════════ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background var(--transition), box-shadow var(--transition), padding var(--transition);
+    }
+    nav.scrolled {
+      background: rgba(14,11,20,.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 1px 0 var(--border);
+      padding: 12px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: -.01em;
+    }
+    .nav-logo span { color: var(--purple-light); }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .9rem;
+      color: var(--gray-mid);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition);
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-cta {
+      background: var(--purple);
+      color: var(--white) !important;
+      padding: 9px 22px;
+      border-radius: 100px;
+      font-weight: 600 !important;
+      transition: background var(--transition) !important;
+    }
+    .nav-cta:hover { background: var(--purple-light) !important; color: var(--white) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(14,11,20,.97);
+      z-index: 99;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+      transition: color var(--transition);
+    }
+    .mobile-menu a:hover { color: var(--purple-light); }
+
+    /* ══════════════════════════════
+       HERO
+    ══════════════════════════════ */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 90px;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 60% 40%, rgba(107,63,160,.22) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(107,63,160,.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-grid-lines {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(107,63,160,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107,63,160,.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(107,63,160,.15);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--purple-light);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: .5; transform: scale(.8); }
+    }
+    .hero-name {
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+    }
+    .hero-name .highlight {
+      background: linear-gradient(135deg, var(--purple-light), #C084FC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--gray-mid);
+      font-weight: 400;
+      margin-bottom: 14px;
+    }
+    .hero-location {
+      font-size: .9rem;
+      color: var(--gray-mid);
+      margin-bottom: 44px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-location svg { flex-shrink: 0; }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--purple);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: .95rem;
+      padding: 15px 32px;
+      border-radius: 100px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      box-shadow: 0 4px 24px rgba(107,63,160,.4);
+    }
+    .btn-primary:hover {
+      background: var(--purple-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(107,63,160,.55);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .95rem;
+      padding: 14px 32px;
+      border-radius: 100px;
+      border: 1.5px solid rgba(255,255,255,.2);
+      transition: border-color var(--transition), background var(--transition), transform var(--transition);
+    }
+    .btn-secondary:hover {
+      border-color: var(--purple-light);
+      background: rgba(107,63,160,.1);
+      transform: translateY(-2px);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 60px;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+    }
+    .stat-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num span { color: var(--purple-light); }
+    .stat-label {
+      font-size: .8rem;
+      color: var(--gray-mid);
+      margin-top: 4px;
+    }
+
+    /* ══════════════════════════════
+       SOBRE MÍ
+    ══════════════════════════════ */
+    #sobre-mi {
+      padding: 120px 0;
+      position: relative;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-avatar {
+      width: 100%;
+      aspect-ratio: 1;
+      max-width: 380px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, var(--purple-dark), var(--bg-card));
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-avatar::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(ellipse at center, rgba(107,63,160,.2), transparent 60%);
+      animation: rotate 12s linear infinite;
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+    .about-avatar-emoji { position: relative; z-index: 1; }
+    .about-badge-float {
+      position: absolute;
+      bottom: -20px; right: -20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-size: .85rem;
+    }
+    .about-badge-float strong {
+      display: block;
+      color: var(--purple-light);
+      font-size: 1.4rem;
+      font-weight: 900;
+    }
+    .about-text .section-subtitle { max-width: 100%; margin-bottom: 28px; }
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 28px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(107,63,160,.1);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--gray-light);
+    }
+    .pill-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--purple-light);
+    }
+
+    /* ══════════════════════════════
+       SERVICIOS
+    ══════════════════════════════ */
+    #servicios {
+      padding: 120px 0;
+      background: radial-gradient(ellipse 60% 50% at 50% 0%, rgba(107,63,160,.1) 0%, transparent 70%);
+    }
+    .services-header { text-align: center; margin-bottom: 64px; }
+    .services-header .section-subtitle { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      position: relative;
+      overflow: hidden;
+      cursor: default;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--purple), var(--purple-light));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+    }
+    .service-card:hover {
+      border-color: rgba(107,63,160,.5);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(107,63,160,.2);
+    }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      background: rgba(107,63,160,.15);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .service-card p {
+      color: var(--gray-mid);
+      font-size: .92rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .service-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .service-features li {
+      font-size: .85rem;
+      color: var(--gray-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .service-features li::before {
+      content: '';
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      flex-shrink: 0;
+    }
+
+    /* ══════════════════════════════
+       PROYECTOS
+    ══════════════════════════════ */
+    #proyectos {
+      padding: 120px 0;
+    }
+    .projects-header { text-align: center; margin-bottom: 64px; }
+    .projects-header .section-subtitle { margin: 0 auto; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .project-card:hover {
+      border-color: rgba(107,63,160,.5);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 60px rgba(107,63,160,.2);
+    }
+    .project-thumb {
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-thumb-1 {
+      background: linear-gradient(135deg, #1A1426 0%, #2D1B5E 100%);
+    }
+    .project-thumb-2 {
+      background: linear-gradient(135deg, #1A1426 0%, #1B3A5E 100%);
+    }
+    .project-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at center, rgba(107,63,160,.2), transparent 70%);
+    }
+    .project-thumb span { position: relative; z-index: 1; }
+    .project-body { padding: 28px; }
+    .project-tag {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--purple-light);
+      margin-bottom: 10px;
+    }
+    .project-body h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .project-body p {
+      color: var(--gray-mid);
+      font-size: .9rem;
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .project-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      background: rgba(107,63,160,.12);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 4px 12px;
+      font-size: .75rem;
+      font-weight: 600;
+      color: var(--gray-light);
+    }
+
+    /* ══════════════════════════════
+       CONTACTO
+    ══════════════════════════════ */
+    #contacto {
+      padding: 120px 0 80px;
+      position: relative;
+    }
+    .contact-glow {
+      position: absolute;
+      width: 600px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse, rgba(107,63,160,.18) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+    .contact-inner h2 { margin-bottom: 16px; }
+    .contact-inner .section-subtitle { margin: 0 auto 56px; }
+    .contact-cards {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      text-decoration: none;
+      color: var(--white);
+      min-width: 240px;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .contact-card:hover {
+      border-color: rgba(107,63,160,.5);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(107,63,160,.2);
+    }
+    .contact-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .contact-icon-wa  { background: rgba(37,211,102,.15); }
+    .contact-icon-li  { background: rgba(10,102,194,.15); }
+    .contact-icon-em  { background: rgba(107,63,160,.15); }
+    .contact-info-label { font-size: .75rem; color: var(--gray-mid); font-weight: 500; }
+    .contact-info-value { font-size: .95rem; font-weight: 600; }
+
+    /* ══════════════════════════════
+       FOOTER
+    ══════════════════════════════ */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0;
+      text-align: center;
+      color: var(--gray-mid);
+      font-size: .85rem;
+    }
+    footer strong { color: var(--purple-light); }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      .about-visual { display: flex; justify-content: center; }
+      .about-avatar { max-width: 280px; }
+      .services-grid { grid-template-columns: 1fr; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 24px; }
+    }
+    @media (max-width: 600px) {
+      .hero-buttons { flex-direction: column; }
+      .hero-stats { flex-wrap: wrap; }
+      .contact-cards { flex-direction: column; align-items: center; }
+      .contact-card { width: 100%; max-width: 340px; justify-content: center; }
+    }
+    /* ── Hero photo ── */
+    .hero-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--purple-light);
+      box-shadow: 0 0 0 6px rgba(107,63,160,.18);
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    /* ── Portafolio ── */
+    #portafolio { padding: 120px 0; }
+    .portfolio-header { text-align: center; margin-bottom: 64px; }
+    .portfolio-header .section-subtitle { margin: 0 auto; }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .portfolio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .portfolio-card:hover {
+      border-color: rgba(107,63,160,.5);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(107,63,160,.2);
+    }
+    .portfolio-embed {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: #0E0B14;
+    }
+    .portfolio-embed iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .portfolio-body { padding: 20px 22px 22px; }
+    .portfolio-body h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: .04em;
+      margin-bottom: 4px;
+    }
+    .portfolio-body p {
+      font-size: .8rem;
+      color: var(--gray-mid);
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .btn-demo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple);
+      color: var(--white);
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 100px;
+      transition: background var(--transition), transform var(--transition);
+    }
+    .btn-demo:hover {
+      background: var(--purple-light);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 900px) {
+      .portfolio-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ══ NAVBAR ══ -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">Emilio<span>.</span></a>
+      <ul class="nav-links">
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#contacto" class="nav-cta">Contactar</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre-mi"  onclick="closeMobile()">Sobre mí</a>
+    <a href="#servicios" onclick="closeMobile()">Servicios</a>
+    <a href="#portafolio" onclick="closeMobile()">Portafolio</a>
+    <a href="#contacto"   onclick="closeMobile()">Contactar</a>
+  </div>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid-lines"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">Acepto proyectos nuevos</div>
+        <h1 class="hero-name reveal reveal-delay-1">
+          Emilio<br><span class="highlight">Gallardo</span>
+        </h1>
+        <p class="hero-title reveal reveal-delay-2">Hago webs, automatizo procesos y analizo tu negocio digital, con IA y sin rodeos.</p>
+        <p class="hero-location reveal reveal-delay-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Quito, Ecuador · Remoto
+        </p>
+        <div class="hero-buttons reveal reveal-delay-3">
+          <a href="#servicios" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            Ver mis servicios
+          </a>
+          <a href="#contacto" class="btn-secondary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Contactar
+          </a>
+        </div>
+        <div class="hero-stats reveal reveal-delay-4">
+          <div>
+            <div class="stat-num">6<span>+</span></div>
+            <div class="stat-label">Años trabajando en esto</div>
+          </div>
+          <div>
+            <div class="stat-num">10<span>+</span></div>
+            <div class="stat-label">Herramientas que ya apliqué</div>
+          </div>
+          <div>
+            <div class="stat-num">2<span></span></div>
+            <div class="stat-label">Proyectos propios activos</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SOBRE MÍ ══ -->
+  <section id="sobre-mi">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <div class="about-avatar">
+            <img src="emilio%20gallardo.jpg" alt="Emilio Gallardo" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:24px;z-index:2;" />
+          </div>
+        </div>
+        <div class="about-text reveal reveal-delay-2">
+          <span class="section-tag">Sobre mí</span>
+          <h2 class="section-title">Psicólogo que aprendió<br>a construir con IA</h2>
+          <p class="section-subtitle">
+            Estudié Psicología Industrial y terminé fundando MINDTALENT, una empresa de formación corporativa que lleva 6 años capacitando equipos en empresas privadas e instituciones públicas. No vengo del mundo tech, vengo del mundo de las personas.
+          </p>
+          <p class="section-subtitle" style="margin-top:16px;">
+            En 2026 me cansé de depender de otros para lo digital y aprendí a construirlo yo mismo: webs con animaciones, automatizaciones con n8n, auditorías, extensiones de Chrome. Ahora junto lo que sé de organizaciones con lo que sé de tecnología, y eso es difícil de encontrar en una sola persona.
+          </p>
+          <div class="about-pills">
+            <div class="pill"><span class="pill-dot"></span>Claude Code / Anthropic</div>
+            <div class="pill"><span class="pill-dot"></span>Automatización n8n</div>
+            <div class="pill"><span class="pill-dot"></span>Desarrollo web premium</div>
+            <div class="pill"><span class="pill-dot"></span>Auditorías digitales con IA</div>
+            <div class="pill"><span class="pill-dot"></span>Psicología Organizacional</div>
+            <div class="pill"><span class="pill-dot"></span>Assessment Center VR</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVICIOS ══ -->
+  <section id="servicios">
+    <div class="container">
+      <div class="services-header">
+        <span class="section-tag reveal">Servicios</span>
+        <h2 class="section-title reveal reveal-delay-1">En qué te puedo<br>ayudar concretamente</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Trabajo con empresas y consultores que necesitan presencia digital seria, procesos más ágiles o saber dónde están perdiendo plata en lo digital.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">🌐</div>
+          <h3>Web Corporativa con Animaciones</h3>
+          <p>Si tu web parece de hace 10 años o simplemente no existe, te armo una desde cero. Con animaciones al hacer scroll, como las que ves en marcas grandes. Un solo archivo, lista para subir.</p>
+          <ul class="service-features">
+            <li>Scroll animado que engancha al visitante</li>
+            <li>Se ve bien en celular y computadora</li>
+            <li>Lista para subir a Netlify o Vercel</li>
+            <li>SEO básico configurado desde el inicio</li>
+          </ul>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🔍</div>
+          <h3>Auditorías Digitales con IA</h3>
+          <p>Te digo exactamente qué está fallando en tus anuncios, en tu SEO o en tu presencia digital — y por qué. No un informe genérico: un análisis con IA sobre tu negocio real, con lo que hay que corregir primero.</p>
+          <ul class="service-features">
+            <li>Anuncios de Meta: copy, creativos y segmentación</li>
+            <li>SEO: posicionamiento, velocidad y metatags</li>
+            <li>Presencia digital completa vs. competencia</li>
+            <li>Entregable en PDF con prioridades claras</li>
+          </ul>
+        </div>
+        <div class="service-card reveal reveal-delay-3">
+          <div class="service-icon">⚡</div>
+          <h3>Automatizaciones con n8n</h3>
+          <p>Esas tareas que alguien en tu equipo hace a mano todos los días — copiar datos, mandar correos, actualizar hojas de cálculo — las automatizo. Con n8n conecto las herramientas que ya usas sin tocar código.</p>
+          <ul class="service-features">
+            <li>Conexión entre tu CRM, correo y redes</li>
+            <li>Alertas y notificaciones automáticas</li>
+            <li>Dashboard de facturación sin intervención manual</li>
+            <li>Flujos a medida según tu operación</li>
+          </ul>
+        </div>
+        <div class="service-card reveal reveal-delay-4">
+          <div class="service-icon">🎯</div>
+          <h3>Prospección Automatizada</h3>
+          <p>En lugar de buscar clientes uno por uno, armo un sistema que los encuentra por ti: empresas de tu sector, en tu ciudad, con datos de contacto reales y un mensaje ya redactado para cada uno.</p>
+          <ul class="service-features">
+            <li>Lista de leads filtrada por sector y zona</li>
+            <li>Mensajes personalizados con IA por cada lead</li>
+            <li>Solo fuentes públicas, sin violar privacidad</li>
+            <li>Exportación directa a Excel o tu CRM</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ PORTAFOLIO ══ -->
+  <section id="portafolio">
+    <div class="container">
+      <div class="portfolio-header">
+        <span class="section-tag reveal">Portafolio</span>
+        <h2 class="section-title reveal reveal-delay-1">Webs que he construido</h2>
+        <p class="section-subtitle reveal reveal-delay-2">Proyectos reales para clientes reales. Cada uno hecho a medida con animaciones de scroll.</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-card reveal reveal-delay-1">
+          <div class="portfolio-embed">
+            <iframe src="https://drive.google.com/file/d/1Won0AaePZwbJvhG89Ieb4nf6pssWs35M/preview" allowfullscreen allow="autoplay"></iframe>
+          </div>
+          <div class="portfolio-body">
+            <h3>HARMONYXCLINIKKE</h3>
+            <p>Consultorio capilar</p>
+            <a href="https://drive.google.com/file/d/1Won0AaePZwbJvhG89Ieb4nf6pssWs35M/view?usp=sharing" target="_blank" class="btn-demo">▶ Ver demo</a>
+          </div>
+        </div>
+        <div class="portfolio-card reveal reveal-delay-2">
+          <div class="portfolio-embed">
+            <iframe src="https://drive.google.com/file/d/1Z2NTgZng8uE90bWf3BCXL5c2R7Tm-IIY/preview" allowfullscreen allow="autoplay"></iframe>
+          </div>
+          <div class="portfolio-body">
+            <h3>MINDTALENT</h3>
+            <p>Consultora de talento humano</p>
+            <a href="https://drive.google.com/file/d/1Z2NTgZng8uE90bWf3BCXL5c2R7Tm-IIY/view?usp=sharing" target="_blank" class="btn-demo">▶ Ver demo</a>
+          </div>
+        </div>
+        <div class="portfolio-card reveal reveal-delay-3">
+          <div class="portfolio-embed">
+            <iframe src="https://drive.google.com/file/d/12KCmh0X9kwks8mwX4UU1xkBx2_jCJpt0/preview" allowfullscreen allow="autoplay"></iframe>
+          </div>
+          <div class="portfolio-body">
+            <h3>BOOKS BY SASHITA</h3>
+            <p>Reseñas de literatura</p>
+            <a href="https://drive.google.com/file/d/12KCmh0X9kwks8mwX4UU1xkBx2_jCJpt0/view?usp=sharing" target="_blank" class="btn-demo">▶ Ver demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTACTO ══ -->
+  <section id="contacto">
+    <div class="contact-glow"></div>
+    <div class="container contact-inner">
+      <span class="section-tag reveal">Contacto</span>
+      <h2 class="section-title reveal reveal-delay-1">Hablemos sin vueltas</h2>
+      <p class="section-subtitle reveal reveal-delay-2">Escríbeme lo que necesitas y te digo si puedo ayudarte y cómo. Sin formularios raros, sin esperar días.</p>
+      <div class="contact-cards">
+        <a href="https://wa.me/593999781999" target="_blank" class="contact-card reveal reveal-delay-1">
+          <div class="contact-icon contact-icon-wa">💬</div>
+          <div>
+            <div class="contact-info-label">WhatsApp</div>
+            <div class="contact-info-value">0999 781 999</div>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/emilio-gallardo" target="_blank" class="contact-card reveal reveal-delay-2">
+          <div class="contact-icon contact-icon-li">💼</div>
+          <div>
+            <div class="contact-info-label">LinkedIn</div>
+            <div class="contact-info-value">emilio-gallardo</div>
+          </div>
+        </a>
+        <a href="mailto:gallardoe1995@gmail.com" class="contact-card reveal reveal-delay-3">
+          <div class="contact-icon contact-icon-em">✉️</div>
+          <div>
+            <div class="contact-info-label">Correo</div>
+            <div class="contact-info-value">gallardoe1995@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <p>© 2026 <strong>Emilio Gallardo</strong> · Quito, Ecuador · Hecho con Claude Code</p>
+    </div>
+  </footer>
+
+  <!-- ══ JS ══ -->
+  <script>
+    // ── Navbar scroll effect ──
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Hamburger menu ──
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+
+    function closeMobile() {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ── Reveal on scroll (IntersectionObserver) ──
+    const revealEls = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach(el => observer.observe(el));
+
+    // ── Hero elements visible immediately ──
+    document.querySelectorAll('#hero .reveal').forEach(el => {
+      setTimeout(() => el.classList.add('visible'), 100);
+    });
+
+    // ── Smooth anchor scroll ──
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
